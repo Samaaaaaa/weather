@@ -1,3 +1,6 @@
+// WeatherAPI key. Restrict it to samaabdelmohsen.github.io in the WeatherAPI dashboard.
+const WEATHER_API_KEY = "71dbd040c45b418aa92175158231802";
+
 let todayName = document.getElementById("todayName")
 let todayNumber = document.getElementById("todayNumber")
 let todayMonth = document.getElementById("todayMonth")
@@ -20,7 +23,7 @@ let searchInput = document.getElementById("search")
 
 async function getWeatherData(cityName)
 {
-    let weatherResponse = await fetch(`https://api.weatherapi.com/v1/forecast.json?key=71dbd040c45b418aa92175158231802&q=${cityName}&days=3`)
+    let weatherResponse = await fetch(`https://api.weatherapi.com/v1/forecast.json?key=${WEATHER_API_KEY}&q=${cityName}&days=3`)
     let weatherData = await weatherResponse.json()
     return weatherData
 }
